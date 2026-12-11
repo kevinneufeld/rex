@@ -2,7 +2,7 @@
 # Pinned to a release tag; bump the tag to update.
 [".config/rex/extensions"]
     type = "archive"
-    url = "https://github.com/kevinneufeld/rex/archive/refs/tags/v0.1.0.tar.gz"
+    url = "https://github.com/kevinneufeld/rex/archive/refs/tags/v0.2.0.tar.gz"
     exact = true
     stripComponents = 1
     include = ["*/lib/**", "*/statusbar/**", "*/jira/**", "*/files/**", "*/claude/**"]
