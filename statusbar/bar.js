@@ -5,7 +5,7 @@
 //
 // Runs inside the pane rex-statusbar.lua opens. Rex sets REX_BLOCK to this pane.
 // It follows the tab's focused pane every POLL ms and fits its own height once.
-const { Rex, findWindow, splitBeside, tiledLayout, ratioFor } = require("../lib/rex");
+const { Rex, splitBeside, tiledLayout, ratioFor } = require("../lib/rex");
 const { screen, c } = require("../lib/tui");
 const collect = require("./collect");
 const { render } = require("./format");
@@ -13,24 +13,8 @@ const { render } = require("./format");
 const POLL = 2000;
 const ROWS = 2;
 const rex = new Rex();
-let target = null; // the pane the bar follows
 let fitted = false;
 let last = { git: null, mr: null, claude: null };
-
-// The focused pane of this tab, ignoring the bar itself (keep the last one then).
-async function follow() {
-  const view = await rex.api("session.view");
-  const win = findWindow(view, rex.self);
-  if (!win) return { view, win };
-  const focused = win.focused_block_id;
-  if (focused && focused !== rex.self) target = focused;
-  return { view, win };
-}
-
-async function cwdOf(blockId) {
-  const p = await rex.blockMethod(blockId, "process");
-  return p?.foreground?.cwd || (await rex.blockMethod(blockId, "pwd"))?.pwd || null;
-}
 
 // Shrink the pane to ROWS once, the first time the layout is known.
 async function fit(win) {
@@ -48,10 +32,10 @@ function draw() {
 
 async function tick() {
   try {
-    const { win } = await follow();
+    const { win, target } = await rex.follow();
     await fit(win);
     if (target) {
-      const cwd = await cwdOf(target);
+      const cwd = await rex.cwdOf(target);
       const git = await collect.git(cwd);
       last = { git, mr: await collect.mr(git), claude: collect.claude(target) };
     } else {

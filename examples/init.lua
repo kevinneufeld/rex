@@ -7,3 +7,7 @@ rex.bind("cmd+shift+b", "statusbar_toggle")
 
 dofile(ext .. "/jira/rex-jira.lua")
 rex.bind("cmd+shift+j", "jira_toggle")
+
+dofile(ext .. "/files/rex-files.lua")
+rex.bind("cmd+shift+e", "files_toggle")
+rex.bind("cmd+shift+o", "vscode_open")
