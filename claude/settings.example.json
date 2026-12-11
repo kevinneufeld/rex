@@ -1,0 +1,26 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "~/.config/rex/extensions/claude/statusline.sh wt list statusline --format=claude-code"
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "~/.config/rex/extensions/claude/hook.sh working" }] }
+    ],
+    "PreToolUse": [
+      { "hooks": [{ "type": "command", "command": "~/.config/rex/extensions/claude/hook.sh working" }] }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt",
+        "hooks": [{ "type": "command", "command": "~/.config/rex/extensions/claude/hook.sh blocked" }]
+      }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "~/.config/rex/extensions/claude/hook.sh done" }] }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "~/.config/rex/extensions/claude/hook.sh clear" }] }
+    ]
+  }
+}
